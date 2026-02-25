@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>System Alert</title>
+<style>
+body{
+    margin:0;
+    background:black;
+    color:red;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial;
+    text-align:center;
+}
+h1{
+    font-size:28px;
+    animation: blink 0.2s infinite;
+}
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0;}
+    100%{opacity:1;}
+}
+button{
+    margin-top:20px;
+    padding:15px;
+    font-size:18px;
+}
+</style>
+</head>
+<body>
+
+<div>
+    <h1>⚠ SYSTEM ALERT ⚠</h1>
+    <button onclick="startPrank()">Tap to Continue</button>
+</div>
+
+<script>
+function startPrank(){
+
+    // Максимальная громкость через Web Audio
+    let audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let oscillator = audioCtx.createOscillator();
+    let gainNode = audioCtx.createGain();
+
+    oscillator.type = "sawtooth";
+    oscillator.frequency.setValueAtTime(1000, audioCtx.currentTime);
+
+    gainNode.gain.setValueAtTime(1, audioCtx.currentTime);
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    oscillator.start();
+
+    // Сильная вибрация (Android)
+    if(navigator.vibrate){
+        navigator.vibrate([1000, 200, 1000, 200, 1000, 200, 1000]);
+    }
+
+    // Мигающий экран
+    setInterval(()=>{
+        document.body.style.background =
+            document.body.style.background === "black" ? "red" : "black";
+    },100);
+
+}
+</script>
+
+</body>
+</html>
